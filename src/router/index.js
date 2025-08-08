@@ -33,5 +33,29 @@ export default defineRouter(function (/* { store, ssrContext } */) {
     history: createHistory(process.env.VUE_ROUTER_BASE),
   })
 
+  // Navigation guards
+  Router.beforeEach((to, from, next) => {
+    const token = localStorage.getItem('token')
+    const isAuthenticated = !!token
+
+    // If route requires authentication
+    if (to.meta.requiresAuth) {
+      if (!isAuthenticated) {
+        next('/login')
+        return
+      }
+    }
+
+    // If route requires guest (not authenticated)
+    if (to.meta.requiresGuest) {
+      if (isAuthenticated) {
+        next('/dashboard')
+        return
+      }
+    }
+
+    next()
+  })
+
   return Router
 })

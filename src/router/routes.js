@@ -1,8 +1,18 @@
 const routes = [
   {
+    path: '/login',
+    component: () => import('pages/LoginPage.vue')
+  },
+  {
     path: '/',
     component: () => import('layouts/MainLayout.vue'),
-    children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
+    children: [
+      { path: '', component: () => import('pages/IndexPage.vue') },
+      { path: 'users', component: () => import('pages/UsersPage.vue') },
+      { path: 'products', component: () => import('pages/ProductsPage.vue') },
+      { path: 'logs', component: () => import('pages/LogsPage.vue') },
+      { path: 'profile', component: () => import('pages/ProfilePage.vue') }
+    ],
   },
 
   // Always leave this as last one,
